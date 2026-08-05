@@ -1,39 +1,28 @@
-# Movie Recommender System
+## 🧠 How It Works
+1. Merge TMDB movies + credits datasets (5,000 movies)
+2. Extract key features: `overview`, `genres`, `keywords`, top 3 `cast` members, `director`
+3. Combine all features into a single "tags" string per movie
+4. Vectorize tags using `CountVectorizer` (bag-of-words, 5000 features, English stop words removed)
+5. Compute pairwise **cosine similarity** across all movies
+6. For a given movie, return the 5 most similar titles by similarity score
 
-A content-based movie recommendation engine built using **Natural Language Processing (NLP)** and **Cosine Similarity**. This system analyzes movie metadata—including genres, keywords, cast, and crew—to recommend movies that are textually and contextually similar to a user's favorite film.
+**Similarity Heatmap (first 20 movies)**
+![Similarity Heatmap](readme_assets/similarity_heatmap.png)
 
----
+## 🛠️ Tech Stack
+- Python, Pandas, NumPy
+- Scikit-learn (`CountVectorizer`, `cosine_similarity`)
+- Matplotlib, Seaborn
 
-## Features
-* **Content-Based Filtering**: Recommends items based on a comparison between the content of the items and a user profile.
-* **Text Preprocessing**: Implements NLP techniques including tokenization, lowercasing, stemming/lemmatization, and stop-word removal.
-* **Feature Extraction**: Uses `CountVectorizer` or `TF-IDF` to convert text metadata into numerical vectors.
-* **Similarity Computation**: Utilizes **Cosine Similarity** to calculate the distance between movie vectors and identify top recommendations.
-
----
-
-## Tech Stack & Libraries
-* **Language**: Python
-* **Environment**: Jupyter Notebook
-* **Data Manipulation**: `pandas`, `numpy`
-* **Natural Language Processing**: `nltk` or `spacy`
-* **Machine Learning**: `scikit-learn` (specifically `CountVectorizer` and `cosine_similarity`)
-
----
-
-## How It Works
-
-1. **Data Cleaning & Merging**: Combines movie datasets (e.g., TMDB 5000 movies and credits dataset) into a cohesive dataframe.
-2. **Feature Engineering**: Extracts relevant columns such as `genres`, `keywords`, `cast`, and `director`.
-3. **Creating Tags**: Merges these features into a single unified text column string called `tags` for each movie.
-4. **Vectorization**: Converts the text tags into a multi-dimensional vector space.
-5. **Similarity Matching**: When a user inputs a movie title, the system finds its vector, computes the cosine similarity against all other movie vectors, and returns the top 5–10 closest matches.
-
----
-
-## Getting Started
-
-### Prerequisites
-Ensure you have Python installed, then install the required dependencies:
+## 🚀 Run It
 ```bash
-pip install pandas numpy scikit-learn nltk
+pip install pandas numpy scikit-learn matplotlib seaborn
+jupyter notebook Content-Based_Movie_Recommendation_Engine.ipynb
+```
+
+```python
+recommend('Avatar')  # returns top 5 similar movies
+```
+
+## 📁 Dataset
+[TMDB 5000 Movie Dataset](https://www.kaggle.com/datasets/tmdb/tmdb-movie-metadata) — `tmdb_5000_movies.csv` + `tmdb_5000_credits.csv`
