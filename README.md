@@ -1,28 +1,17 @@
-## 🧠 How It Works
-1. Merge TMDB movies + credits datasets (5,000 movies)
-2. Extract key features: `overview`, `genres`, `keywords`, top 3 `cast` members, `director`
-3. Combine all features into a single "tags" string per movie
-4. Vectorize tags using `CountVectorizer` (bag-of-words, 5000 features, English stop words removed)
-5. Compute pairwise **cosine similarity** across all movies
-6. For a given movie, return the 5 most similar titles by similarity score
+# Content-Based Movie Recommendation Engine
 
-**Similarity Heatmap (first 20 movies)**
-![Similarity Heatmap](readme_assets/similarity_heatmap.png)
+A recommender system that suggests similar movies based on their content — plot, genre, keywords, cast, and director — using a bag-of-words vectorization approach and cosine similarity.
 
-## 🛠️ Tech Stack
-- Python, Pandas, NumPy
-- Scikit-learn (`CountVectorizer`, `cosine_similarity`)
-- Matplotlib, Seaborn
+## Overview
 
-## 🚀 Run It
-```bash
-pip install pandas numpy scikit-learn matplotlib seaborn
-jupyter notebook Content-Based_Movie_Recommendation_Engine.ipynb
-```
+This notebook builds a **content-based filtering** recommendation system on the TMDB 5000 Movie Dataset. Rather than relying on user ratings, it recommends movies by comparing textual "tags" describing each movie's content.
 
-```python
-recommend('Avatar')  # returns top 5 similar movies
-```
+## Workflow
 
-## 📁 Dataset
-[TMDB 5000 Movie Dataset](https://www.kaggle.com/datasets/tmdb/tmdb-movie-metadata) — `tmdb_5000_movies.csv` + `tmdb_5000_credits.csv`
+1. **Data Loading & Merging** – Loads `tmdb_5000_movies.csv` and `tmdb_5000_credits.csv`, merging them on movie title.
+2. **Feature Selection** – Keeps `movie_id`, `title`, `overview`, `genres`, `keywords`, `cast`, and `crew`; drops rows with missing values.
+3. **Feature Engineering** –
+   - Parses stringified JSON/list fields (genres, keywords, cast, crew) using `ast.literal_eval`
+   - Extracts the top 3 billed actors and the director's name
+   - Strips spaces from multi-word names/tags to keep them as single tokens (e.g., "Sam Worthington" → "SamWorthington")
+   - Combines overview + genres + keywords + cast + crew into a single `tags` column
